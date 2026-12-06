@@ -66,4 +66,21 @@ services:
     base-url: ${PROFILE_SERVICE_BASE_URL}
 
 server:
+  shutdown: graceful
   port: 8085
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
