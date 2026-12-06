@@ -178,7 +178,7 @@ services:
       keycloak:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: dev
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8080/realms/fintech}
       DB_HOST: profile-db
       DB_PORT: 5432
       DB_NAME: profile-service
@@ -198,7 +198,7 @@ services:
       keycloak:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: dev
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8080/realms/fintech}
       DB_HOST: virtual-account-db
       DB_PORT: 5432
       DB_NAME: virtual-account-service
@@ -220,13 +220,13 @@ services:
       kafka-broker-1:
         condition: service_started
     environment:
-      SPRING_PROFILES_ACTIVE: dev
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8080/realms/fintech}
       DB_HOST: charge-db
       DB_PORT: 5432
       DB_NAME: charge-service
       DB_USERNAME: charge-service
       DB_PASSWORD: charge-service
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
+      KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
     ports:
       - "8082:8080"
     networks:
@@ -243,13 +243,13 @@ services:
       kafka-broker-1:
         condition: service_started
     environment:
-      SPRING_PROFILES_ACTIVE: dev
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8080/realms/fintech}
       DB_HOST: transfer-db
       DB_PORT: 5432
       DB_NAME: transfer-service
       DB_USERNAME: transfer-service
       DB_PASSWORD: transfer-service
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
+      KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
     ports:
       - "8083:8083"
     networks:
@@ -268,15 +268,15 @@ services:
       profile-service:
         condition: service_started
     environment:
-      SPRING_PROFILES_ACTIVE: dev
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8080/realms/fintech}
       DB_HOST: ledger-db
       DB_PORT: 5432
       DB_NAME: ledger-service
       DB_USERNAME: ledger-service
       DB_PASSWORD: ledger-service
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
-      SERVICES_PROFILE_SERVICE_BASE_URL: http://profile-service:8080
-      LEDGER_SERVICE_CLIENT_SECRET: SDp5z1hyxlQIHgBKtCunya3xz35slWSz
+      KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
+      PROFILE_SERVICE_BASE_URL: http://profile-service:8080
+      LEDGER_SERVICE_CLIENT_SECRET: ${LEDGER_SERVICE_CLIENT_SECRET:?set LEDGER_SERVICE_CLIENT_SECRET in .env}
     ports:
       - "8085:8085"
     networks:
@@ -291,8 +291,8 @@ services:
       keycloak:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: dev
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
+      OIDC_ISSUER_URI: ${OIDC_ISSUER_URI:-http://keycloak:8080/realms/fintech}
+      KAFKA_BOOTSTRAP_SERVERS: kafka-broker-1:9092,kafka-broker-2:9092,kafka-broker-3:9092
     ports:
       - "8086:8086"
     networks:

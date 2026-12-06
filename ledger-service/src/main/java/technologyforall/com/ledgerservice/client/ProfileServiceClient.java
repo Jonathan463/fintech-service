@@ -22,7 +22,7 @@ public class ProfileServiceClient {
     private final RestClient restClient;
     private final OAuth2AuthorizedClientManager authorizedClientManager;
 
-    @Value("${services.profile-service.base-url:http://localhost:8080}")
+    @Value("${services.profile-service.base-url}")
     private String profileServiceBaseUrl;
 
     public List<PartnerDto> getPartners(Long businessId) {
