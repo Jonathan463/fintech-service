@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+aws_region        = "<region>"
+name_prefix       = "<org-or-product>"
+github_repository = "<owner>/<repo>"
+services = [
+  "profile-service",
+  "virtual-account-service",
+  "charge-service",
+  "transfer-service",
+  "ledger-service",
+  "notification-service",
+]
+tags = {
+  project    = "fintech-service"
+  managed_by = "terraform"
+}
